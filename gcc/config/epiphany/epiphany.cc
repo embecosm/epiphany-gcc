@@ -3049,6 +3049,15 @@ epiphany_starting_frame_offset (void)
   return epiphany_stack_offset;
 }
 
+static bool
+epiphany_lra_p ()
+{
+  return !TARGET_USE_RELOAD;
+}
+
+#undef TARGET_LRA_P
+#define TARGET_LRA_P epiphany_lra_p
+
 #undef TARGET_DOCUMENTATION_NAME
 #define TARGET_DOCUMENTATION_NAME "Epiphany"
 
