@@ -2594,8 +2594,8 @@
 
 (define_insn_and_split "*ashlv2si3_i"
   [(match_parallel 3 "float_operation"
-     [(set (match_operand:V2SI 0 "gpr_operand" "=&r,*1*2")
-	   (ashift:V2SI (match_operand:V2SI 1 "gpr_operand" "r,r")
+     [(set (match_operand:V2SI 0 "gpr_operand" "=&r,*r")
+	   (ashift:V2SI (match_operand:V2SI 1 "gpr_operand" "r,0")
 			(match_operand 2 "const_int_operand" "n,n")))
       (use (match_operand:SI 4 "gpr_operand" "r,r"))
       (clobber (reg:CC_FP CCFP_REGNUM))])]
