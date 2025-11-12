@@ -150,3 +150,7 @@ Enum(m1reg) String(r63) Value(63)
 mreload
 Target Mask(USE_RELOAD) Save
 Use reload instead of LRA.
+
+mpromote-proto
+Target Var(epiphany_promote_proto) Init(0)
+Enable/disable TARGET_PROMOTE_PROTOTYPES.

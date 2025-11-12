@@ -86,7 +86,14 @@ static rtx_insn *frame_insn (rtx);
 #define TARGET_MEMORY_MOVE_COST epiphany_memory_move_cost
 
 #define TARGET_PROMOTE_FUNCTION_MODE epiphany_promote_function_mode
-#define TARGET_PROMOTE_PROTOTYPES hook_bool_const_tree_false
+
+static bool
+epiphany_promote_prototypes (const_tree)
+{
+  return epiphany_promote_proto;
+}
+
+#define TARGET_PROMOTE_PROTOTYPES epiphany_promote_prototypes
 
 #define TARGET_RETURN_IN_MEMORY epiphany_return_in_memory
 #define TARGET_PASS_BY_REFERENCE epiphany_pass_by_reference
