@@ -290,11 +290,11 @@
   [(set (match_operand:SI 0 "gpr_operand" "=r")
 	(match_operand:SI 1 "gpr_operand" "r"))
    (clobber (reg:CC CC_REGNUM))]
-  "(reload_in_progress || reload_completed)
+  "((reload_in_progress || lra_in_progress) || reload_completed)
    && (operands[1] == stack_pointer_rtx
        || operands[1] == hard_frame_pointer_rtx)"
   "#"
-  "reload_in_progress || reload_completed"
+  "(reload_in_progress || lra_in_progress) || reload_completed"
   [(set (match_dup 0) (match_dup 1))])
 
 (define_expand "mov<mode>"
@@ -332,7 +332,7 @@
 	 To protect the wide memory accesses, we must use same-size
 	 subregs.  */
       if (epiphany_vect_align != 4 /* == 8 */
-	  && !reload_in_progress
+	  && !(reload_in_progress || lra_in_progress)
 	  && (GET_CODE (operands[0]) == MEM || GET_CODE (operands[1]) == MEM)
 	  && !misaligned_operand (operands[1], <MODE>mode)
 	  && (GET_CODE (operands[0]) != SUBREG
@@ -421,7 +421,7 @@
   ""
   "
 {
-  if (reload_in_progress || reload_completed)
+  if ((reload_in_progress || lra_in_progress) || reload_completed)
     emit_insn (gen_addsi3_r (operands[0], operands[1], operands[2]));
   else if (TARGET_FP_IARITH && add_reg_operand (operands[2], SImode))
     emit_insn (gen_iadd (operands[0], operands[1], operands[2]));
@@ -456,7 +456,7 @@
 	(plus:SI (match_operand:SI 1 "gpr_operand" "%r")
 		 (match_operand:SI 2 "nonmemory_operand" "rCar")))
    (clobber (reg:CC UNKNOWN_REGNUM))]
-  "reload_in_progress || reload_completed"
+  "(reload_in_progress || lra_in_progress) || reload_completed"
 {
   int scratch = (0x17
 		 ^ (true_regnum (operands[0]) & 1)
@@ -566,7 +566,7 @@
   ""
   "
 {
-  gcc_assert (!reload_in_progress && !reload_completed);
+  gcc_assert (!(reload_in_progress || lra_in_progress) && !reload_completed);
 
   if (TARGET_FP_IARITH)
     emit_insn (gen_isub (operands[0], operands[1], operands[2]));

@@ -575,7 +575,7 @@ sfunc_symbol (const char *name)
   else if (can_create_pseudo_p ())
     sym = copy_to_mode_reg (Pmode, sym);
   else /* We rely on reload to fix this up.  */
-    gcc_assert (!reload_in_progress || reload_completed);
+    gcc_assert (!(reload_in_progress || lra_in_progress) || reload_completed);
   return sym;
 }
 
