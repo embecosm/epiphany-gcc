@@ -323,6 +323,7 @@ enum reg_class {
   SIBCALL_REGS,
   GENERAL_REGS,
   CORE_CONTROL_REGS,
+  CC_REGS,
   ALL_REGS,
   LIM_REG_CLASSES
 };
@@ -337,7 +338,8 @@ enum reg_class {
   "SHORT_INSN_REGS",	\
   "SIBCALL_REGS",	\
   "GENERAL_REGS",	\
-  "CORE_CONTROL_REGS",	\
+  "CORE_CONTROL_REGS",  \
+  "CC_REGS",	\
   "ALL_REGS"		\
 }
 
@@ -352,7 +354,8 @@ enum reg_class {
   { 0x000000ff,0x00000000,0x0},  /* SHORT_INSN_REGS */			\
   { 0xffff100f,0xffffff00,0x0},  /* SIBCALL_REGS */			\
   { 0xffffffff,0xffffffff,0x0003}, /* GENERAL_REGS */			\
-  { 0x00000000,0x00000000,0x03f0}, /* CORE_CONTROL_REGS */		\
+  { 0x00000000,0x00000000,0x03f0}, /* CORE_CONTROL_REGS */     \
+  { 0x00000000,0x00000000,0x0004}, /* CC_REGS */		\
   { 0xffffffff,0xffffffff,0x3fff}, /* ALL_REGS */				\
 }
 

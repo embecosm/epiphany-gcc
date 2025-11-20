@@ -112,10 +112,8 @@
        (match_test "XINT (op, 1) == UNSPEC_RETURN_ADDR")
        (match_test "!MACHINE_FUNCTION (cfun)->lr_clobbered")))
 
-(define_constraint "Rcc"
-  "integer condition code"
-  (and (match_code "reg")
-       (match_test "REGNO (op) == CC_REGNUM")))
+(define_register_constraint "Rcc" "CC_REGS"
+  "integer condition code")
 
 ;; The return address, which might be a stack slot.  */
 (define_constraint "Sra"

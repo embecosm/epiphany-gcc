@@ -448,7 +448,7 @@ epiphany_init_reg_tables (void)
 	       || i == ARG_POINTER_REGNUM || i == FRAME_POINTER_REGNUM)
 	epiphany_regno_reg_class[i] = GENERAL_REGS;
       else if (i == CC_REGNUM)
-	epiphany_regno_reg_class[i] = NO_REGS /* CC_REG: must be NO_REGS */;
+	epiphany_regno_reg_class[i] = CC_REGS;
       else
 	epiphany_regno_reg_class[i] = NO_REGS;
     }
