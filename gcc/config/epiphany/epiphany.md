@@ -1454,15 +1454,32 @@
   [(parallel [(set (match_operand:CC 0 "cc_move_operand"  "")
 		   (match_operand:CC 1 "cc_move_operand" ""))
 	      (use (match_dup 2))
-	      (clobber (match_scratch:SI 3                 "=X, &r"))])]
+	      (clobber (match_dup 3))])]
   ""
-  "operands[2] = gen_int_mode (~0x10f0, SImode);")
+{
+  if (REG_P (operands[1]) && REGNO (operands[1]) == CC_REGNUM)
+    {
+      /* These operands are not needed when the source is cc1.  */
+      operands[2] = const0_rtx;
+      operands[3] = const0_rtx;
+    }
+  else
+    {
+      /* LRA does not load this constant into a reg so do it here.  */
+      operands[2] = force_reg (SImode, gen_int_mode (~0x10f0, SImode));
+
+      /* Ideally a match_scratch would be used for operand 3, but LRA does not
+	 honour the earlyclobber which can result in operand 1 or 2 being
+	 allocated the same register as operand 3.  */
+      operands[3] = gen_reg_rtx (SImode);
+    }
+})
 
 (define_insn "*movcc_i"
   [(set (match_operand:CC 0 "cc_move_operand"  "=r,Rcc")
 	(match_operand:CC 1 "cc_move_operand" "Rcc,  r"))
-   (use (match_operand:SI 2 "nonmemory_operand"  "X,  r"))
-   (clobber (match_scratch:SI 3                 "=X, &r"))]
+   (use (match_operand:SI 2 "reg_or_0_operand"  "J,  r"))
+   (clobber (match_operand:SI 3 ""  "=X, &r"))]
   ""
   "@
    movfs %0,status

@@ -126,3 +126,9 @@
   (and (match_code "const")
        (match_test "GET_CODE (XEXP (op, 0)) == UNSPEC")
        (match_test "XINT (XEXP (op, 0), 1) == UNSPEC_FP_MODE")))
+
+;; Copied from riscv
+(define_constraint "J"
+  "Integer zero."
+  (and (match_code "const_int")
+       (match_test "ival == 0")))
