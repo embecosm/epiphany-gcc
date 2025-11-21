@@ -1457,13 +1457,7 @@
 	      (clobber (match_dup 3))])]
   ""
 {
-  if (REG_P (operands[1]) && REGNO (operands[1]) == CC_REGNUM)
-    {
-      /* These operands are not needed when the source is cc1.  */
-      operands[2] = const0_rtx;
-      operands[3] = const0_rtx;
-    }
-  else
+  if (REG_P (operands[0]) && REGNO (operands[0]) == CC_REGNUM)
     {
       /* LRA does not load this constant into a reg so do it here.  */
       operands[2] = force_reg (SImode, gen_int_mode (~0x10f0, SImode));
@@ -1473,19 +1467,28 @@
 	 allocated the same register as operand 3.  */
       operands[3] = gen_reg_rtx (SImode);
     }
+  else
+    {
+      /* These operands are not used when the dest is not cc1.  */
+      operands[2] = const0_rtx;
+      operands[3] = const0_rtx;
+    }
 })
 
 (define_insn "*movcc_i"
-  [(set (match_operand:CC 0 "cc_move_operand"  "=r,Rcc")
-	(match_operand:CC 1 "cc_move_operand" "Rcc,  r"))
-   (use (match_operand:SI 2 "reg_or_0_operand"  "J,  r"))
-   (clobber (match_operand:SI 3 ""  "=X, &r"))]
+  [(set (match_operand:CC 0 "cc_move_operand"  "=r,Rcc,r,m,r")
+	(match_operand:CC 1 "cc_move_operand" "Rcc,  r,m,r,r"))
+   (use (match_operand:SI 2 "reg_or_0_operand"  "J,  r,J,J,J"))
+   (clobber (match_operand:SI 3 ""  "=X, &r, X, X, X"))]
   ""
   "@
    movfs %0,status
-   movfs %3,status\;eor %3,%3,%1\;and %3,%3,%2\;eor %3,%3,%1\;movts status,%3"
+   movfs %3,status\;eor %3,%3,%1\;and %3,%3,%2\;eor %3,%3,%1\;movts status,%3
+   ldr %0,%1
+   str %1,%0
+   mov %0,%1"
   [(set_attr "type" "flow")
-   (set_attr "length" "20,4")])
+   (set_attr "length" "4,20,4,4,4")])
 
 (define_insn_and_split "save_config"
   [(set (match_operand:SI 0 "gpr_operand" "=r") (reg:SI CONFIG_REGNUM))
