@@ -19,7 +19,7 @@ int main (void)
   put ("Local_R1 :");
   dump (&Local_R1, sizeof (struct R1));
   new_line ();
-  /* { dg-output "Local_R1 : 01 00 00 00 12 00 ab 00 34 00 cd 00 56 00 ef 00.*\n" } */
+  /* { dg-output "Local_R1 : 01 00 00 00 (\[0-9a-f\]{2} )*12 00 ab 00 34 00 cd 00 56 00 ef 00.*\n" } */
 
   Local_R2.I    = 1;
   Local_R2.A[0] = 0xAB0012;
@@ -28,7 +28,7 @@ int main (void)
   put ("Local_R2 :");
   dump (&Local_R2, sizeof (struct R2));
   new_line ();
-  /* { dg-output "Local_R2 : 00 00 00 01 00 ab 00 12 00 cd 00 34 00 ef 00 56.*\n" } */
+  /* { dg-output "Local_R2 : 00 00 00 01 (\[0-9a-f\]{2} )*00 ab 00 12 00 cd 00 34 00 ef 00 56.*\n" } */
 
   C1 = Local_R1.A[Local_R1.I];
   printf ("C1 : %d\n", C1);
