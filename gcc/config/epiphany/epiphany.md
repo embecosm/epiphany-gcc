@@ -1790,6 +1790,16 @@
   "<op_mnc> %0,%1,%2"
   [(set_attr "type" "compare")])
 
+(define_insn "*mov_f2"
+  [(set (reg:CC CC_REGNUM)
+        (compare:CC (match_operand:SI 1 "gpr_operand" "r")
+		    (match_operand:SI 2 "arith_operand" "rL")))
+   (set (match_operand:SI 0 "gpr_operand" "=r")
+        (minus:SI (match_dup 1) (match_dup 2)))]
+  ""
+  "sub %0,%1,%2"
+  [(set_attr "type" "compare")])
+
 (define_insn_and_split "*mov_f"
   [(set (reg:CC CC_REGNUM)
         (compare:CC (match_operand:SI 1 "gpr_operand"  "r") (const_int 0)))
@@ -1799,9 +1809,9 @@
   "reload_completed"
   [(parallel
     [(set (reg:CC CC_REGNUM)
-	  (compare:CC (and:SI (match_dup 1) (match_dup 1)) (const_int 0)))
+	  (compare:CC (match_dup 1) (const_int 0)))
      (set (match_operand:SI 0 "gpr_operand" "=r")
-	  (and:SI (match_dup 1) (match_dup 1)))])]
+	  (minus:SI (match_dup 1) (const_int 0)))])]
   ""
   [(set_attr "type" "compare")])
 
