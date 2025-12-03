@@ -255,7 +255,7 @@
     /* From combiner.  */
     case E_QImode: case E_SImode: case E_SFmode: case E_HImode:
     /* From cse.cc:dead_libcall_p.  */
-    case E_DFmode:
+    case E_DImode: case E_DFmode:
       return 0;
     default:
       gcc_unreachable ();
