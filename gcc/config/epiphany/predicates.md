@@ -93,6 +93,14 @@
 })
 
 ;; Also allows suitable constants
+(define_predicate "reg_or_const_operand"
+  (match_code "reg,subreg,const_int,symbol_ref,label_ref,const")
+{
+  if (GET_CODE (op) == REG || GET_CODE (op) == SUBREG)
+    return register_operand (op, mode);
+  return true;
+})
+
 (define_predicate "add_operand"
   (match_code "reg,subreg,const_int,symbol_ref,label_ref,const")
 {

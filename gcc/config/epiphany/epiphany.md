@@ -2586,7 +2586,7 @@
   [(parallel
      [(set (match_operand:V2SI 0 "gpr_operand" "")
 	   (ashift:V2SI (match_operand:V2SI 1 "gpr_operand" "")
-			(match_operand:SI 2 "general_operand")))
+			(match_operand:SI 2 "reg_or_const_operand")))
       (use (match_dup 3))
       (clobber (reg:CC_FP CCFP_REGNUM))])]
   ""
