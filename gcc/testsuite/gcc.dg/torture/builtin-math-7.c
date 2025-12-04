@@ -6,7 +6,9 @@
 
 /* { dg-do run } */
 /* C6X fails due to -freciprocal-math default.  */
-/* { dg-skip-if "" { tic6x-*-* } } */
+/* Epiphany fails because NaN inputs generate an invalid exception and return a
+   quiet NaN.  */
+/* { dg-skip-if "" { epiphany-*-* tic6x-*-* } } */
 /* { dg-require-effective-target inf } */
 /* { dg-add-options ieee } */
 /* { dg-require-effective-target large_double } */
