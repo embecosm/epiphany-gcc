@@ -263,7 +263,7 @@
   ""
 {
   rtx addr
-    = (frame_pointer_needed ? hard_frame_pointer_rtx : stack_pointer_rtx);
+    = (epiphany_need_fp () ? hard_frame_pointer_rtx : stack_pointer_rtx);
 
   if (!MACHINE_FUNCTION (cfun)->lr_slot_known)
     {
@@ -2413,6 +2413,21 @@
    (clobber (match_operand:BLK 1 "memclob_operand" "=X"))]
   "reload_completed"
   "add sp,sp,%0")
+
+(define_insn "stack_adjust_addfp"
+  [(set (reg:SI GPR_SP)
+	(plus:SI (reg:SI GPR_FP) (match_operand:SI 0 "arith_operand" "rL")))
+   (clobber (reg:CC CC_REGNUM))
+   (clobber (reg:SI STATUS_REGNUM))
+   (clobber (match_operand:BLK 1 "memory_operand" "=m"))]
+  "reload_completed"
+{
+  rtx xop[2];
+  xop[0] = operands[0];
+  xop[1] = hard_frame_pointer_rtx;
+  output_asm_insn ("add sp,%1,%0", xop);
+  return "";
+})
 
 (define_insn "stack_adjust_mov"
   [(set (reg:SI GPR_SP) (reg:SI GPR_FP))
