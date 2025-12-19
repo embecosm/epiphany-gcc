@@ -50,6 +50,7 @@ along with GCC; see the file COPYING3.  If not see
 #include "pass_manager.h"
 #include "builtins.h"
 #include "cfgrtl.h"
+#include "opts.h"
 
 /* Which cpu we're compiling for.  */
 int epiphany_cpu_type;
@@ -1611,6 +1612,10 @@ epiphany_override_options (void)
   epiphany_stack_offset = (epiphany_stack_offset + 3) & -4;
  if (!TARGET_SOFT_CMPSF)
    flag_finite_math_only = 1;
+
+  /* The out of tree epiphany GDB 7.12 port does not support DWARF5.  */
+  if (!OPTION_SET_P (dwarf_version))
+    dwarf_version = 4;
 
   /* This needs to be done at start up.  It's convenient to do it here.  */
   epiphany_init ();
